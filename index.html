@@ -22,6 +22,17 @@
     />
     <meta property="og:url" content="https://neyu703.github.io/" />
     <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://neyu703.github.io/eternalfly.jpg"
+    />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="725" />
+    <meta
+      property="og:image:alt"
+      content="EternalFly dashboard: a 3D fruit fly sitting on an open book, next to its glowing brain"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="color-scheme" content="light dark" />
     <meta
       name="theme-color"
@@ -45,6 +56,10 @@
         --label-secondary: #4a5663;
         --separator: #d3dae2;
         --accent: #1f5fbf;
+        --accent-hover: #19509f;
+        --accent-active: #133f7f;
+        --on-accent: #ffffff;
+        --outline: #66727f;
         --font-display:
           Bahnschrift, "DIN Alternate", "Franklin Gothic Medium",
           "Nimbus Sans Narrow", sans-serif-condensed, sans-serif;
@@ -63,6 +78,10 @@
           --label-secondary: #9fadbc;
           --separator: #28333f;
           --accent: #8ab4ff;
+          --accent-hover: #a8c7ff;
+          --accent-active: #c2d8ff;
+          --on-accent: #0e1319;
+          --outline: #76838f;
         }
       }
 
@@ -71,6 +90,10 @@
           --label-secondary: #1f2933;
           --separator: #5a6673;
           --accent: #0b3f8f;
+          --accent-hover: #083272;
+          --accent-active: #062657;
+          --on-accent: #ffffff;
+          --outline: #10161d;
         }
       }
 
@@ -79,6 +102,10 @@
           --label-secondary: #d3dce6;
           --separator: #8391a1;
           --accent: #b8d1ff;
+          --accent-hover: #cfdfff;
+          --accent-active: #e3edff;
+          --on-accent: #0e1319;
+          --outline: #e6ebf1;
         }
       }
 
@@ -104,14 +131,11 @@
       }
 
       .page {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 3rem;
         max-width: 68.75rem;
         margin: 0 auto;
-        padding-top: max(2.5rem, env(safe-area-inset-top));
+        padding-top: max(2rem, env(safe-area-inset-top));
         padding-right: max(1.25rem, env(safe-area-inset-right));
-        padding-bottom: max(3rem, env(safe-area-inset-bottom));
+        padding-bottom: max(2rem, env(safe-area-inset-bottom));
         padding-left: max(1.25rem, env(safe-area-inset-left));
       }
 
@@ -124,7 +148,7 @@
       }
 
       h1 {
-        font-size: clamp(3rem, 2rem + 5vw, 5.5rem);
+        font-size: var(--h1-size);
         line-height: 1;
       }
 
@@ -133,9 +157,21 @@
         max-width: 65ch;
       }
 
+      header {
+        --h1-size: clamp(3rem, 2rem + 4vw, 4.5rem);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.75rem;
+        margin-bottom: 2rem;
+      }
+
       header p {
-        margin: 1.25rem 0 0.5rem;
-        max-width: 32ch;
+        max-width: 48ch;
+        margin-bottom: 0.75rem;
+      }
+
+      header .outline {
+        justify-self: start;
       }
 
       a {
@@ -145,6 +181,7 @@
         text-underline-offset: 0.2em;
         transition:
           text-decoration-thickness 120ms ease-out,
+          background-color 120ms ease-out,
           opacity 120ms ease-out;
         -webkit-tap-highlight-color: transparent;
       }
@@ -158,12 +195,40 @@
         outline-offset: 2px;
       }
 
-      .github,
-      .actions a {
+      .outline,
+      .source,
+      .button {
         display: inline-flex;
         align-items: center;
         min-width: 2.75rem;
         min-height: 2.75rem;
+      }
+
+      .outline,
+      .button {
+        justify-content: center;
+        border-radius: 0.5rem;
+        font-weight: 600;
+        text-decoration-line: none;
+      }
+
+      .outline {
+        gap: 0.625rem;
+        padding: 0 1rem;
+        border: 1px solid var(--outline);
+        color: var(--label);
+      }
+
+      .outline:active {
+        background: var(--bg-active);
+        opacity: 1;
+      }
+
+      .outline svg {
+        flex: none;
+        width: 1.25rem;
+        height: 1.25rem;
+        fill: currentColor;
       }
 
       ul {
@@ -172,44 +237,45 @@
         list-style: none;
       }
 
-      .project {
-        --icon: 3rem;
+      .lead {
         position: relative;
-        isolation: isolate;
         display: grid;
-        grid-template-columns: var(--icon) minmax(0, 1fr);
-        align-items: start;
-        gap: 1.25rem;
-        padding: 1.75rem 0;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: center;
+        gap: 1.75rem;
+        padding-bottom: 2rem;
       }
 
-      .project + .project {
-        border-top: 1px solid var(--separator);
+      figure {
+        margin: 0;
       }
 
-      .project::before {
-        content: "";
-        position: absolute;
-        inset: 0.5rem -0.75rem;
-        z-index: -1;
-        border-radius: 0.5rem;
-        transition: background-color 120ms ease-out;
+      .shot {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--separator);
+        border-radius: 0.75rem;
+        background: var(--tile);
       }
 
-      .project.lead {
-        --icon: 4.5rem;
-        gap: 1.5rem;
-        padding: 0.5rem 0 3.5rem;
+      figcaption {
+        margin-top: 0.375rem;
+        color: var(--label-secondary);
+        font-size: 0.8125rem;
       }
 
-      .project.lead::before {
-        inset: -0.5rem -0.75rem 2rem;
+      figcaption a {
+        position: relative;
+        z-index: 1;
+        color: inherit;
       }
 
       .tile {
-        width: var(--icon);
-        height: var(--icon);
+        flex: none;
         overflow: hidden;
+        width: 3rem;
+        height: 3rem;
         border-radius: 22%;
         background: var(--tile);
       }
@@ -222,66 +288,116 @@
       }
 
       h2 {
-        font-size: 1.5rem;
-        text-decoration-color: transparent;
-        text-decoration-thickness: 2px;
-        text-underline-offset: 0.18em;
-        transition: text-decoration-color 120ms ease-out;
-      }
-
-      h2 span {
-        text-decoration: inherit;
-        text-decoration-line: underline;
-        text-decoration-color: inherit;
+        font-size: 1.375rem;
       }
 
       .lead h2 {
-        font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
       }
 
-      .project p {
-        margin-top: 0.375rem;
-        color: var(--label-secondary);
+      .lead .tile {
+        width: 2.5rem;
+        height: 2.5rem;
       }
 
       .lead p {
         margin-top: 0.75rem;
-        font-size: 1.1875rem;
-      }
-
-      .project .note {
-        margin-top: 0.25rem;
-        font-size: 0.9375rem;
+        color: var(--label-secondary);
+        font-size: 1.125rem;
       }
 
       .actions {
         display: flex;
         flex-wrap: wrap;
-        column-gap: 1.5rem;
-        margin-top: 0.375rem;
+        align-items: center;
+        gap: 0.5rem 1.5rem;
+        margin-top: 1rem;
       }
 
-      /* Stretched link: the whole row opens the project */
-      .open::after {
-        content: "";
-        position: absolute;
-        inset: 0.5rem -0.75rem;
-        border-radius: 0.5rem;
+      .button {
+        padding: 0 1.25rem;
+        background: var(--accent);
+        color: var(--on-accent);
       }
 
-      .lead .open::after {
-        inset: -0.5rem -0.75rem 2rem;
-      }
-
-      .open:active {
+      .button:active {
+        background: var(--accent-active);
         opacity: 1;
       }
 
-      .open:focus-visible {
+      .row {
+        position: relative;
+        isolation: isolate;
+        display: grid;
+        grid-template-columns: 3rem minmax(0, 1fr);
+        grid-template-areas:
+          "icon text"
+          ". source";
+        align-items: center;
+        column-gap: 1rem;
+        padding: 1.125rem 0;
+        border-top: 1px solid var(--separator);
+      }
+
+      .row::before {
+        content: "";
+        position: absolute;
+        inset: 0.25rem -0.75rem;
+        z-index: -1;
+        border-radius: 0.5rem;
+        transition: background-color 120ms ease-out;
+      }
+
+      .row .tile {
+        grid-area: icon;
+        align-self: start;
+        margin-top: 0.25rem;
+      }
+
+      .row .text {
+        grid-area: text;
+        overflow-wrap: anywhere;
+      }
+
+      .row p {
+        color: var(--label-secondary);
+        line-height: 1.45;
+      }
+
+      .row h2 + p {
+        margin-top: 0.25rem;
+      }
+
+      .row .note {
+        font-size: 0.875rem;
+      }
+
+      .row .source {
+        grid-area: source;
+        justify-self: start;
+      }
+
+      /* Stretched links: the whole entry opens the project */
+      .button::after,
+      h2 a::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+      }
+
+      h2 a::after {
+        inset: 0.25rem -0.75rem;
+        border-radius: 0.5rem;
+      }
+
+      h2 a:focus-visible {
         outline: none;
       }
 
-      .open:focus-visible::after {
+      h2 a:focus-visible::after {
         outline: 2px solid var(--accent);
         outline-offset: 2px;
       }
@@ -289,7 +405,13 @@
       .source {
         position: relative;
         z-index: 1;
-        justify-content: center;
+      }
+
+      .more {
+        max-width: none;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--separator);
+        color: var(--label-secondary);
       }
 
       .visually-hidden {
@@ -306,51 +428,93 @@
           text-decoration-thickness: 2px;
         }
 
-        .project:hover::before {
+        .outline:hover {
           background: var(--bg-hover);
         }
 
-        .project:hover h2 {
-          text-decoration-color: currentcolor;
+        .outline:hover:active {
+          background: var(--bg-active);
+        }
+
+        .button:hover {
+          background: var(--accent-hover);
+        }
+
+        .button:hover:active {
+          background: var(--accent-active);
+        }
+
+        .row:hover::before {
+          background: var(--bg-hover);
+        }
+
+        .row:hover h2 a {
+          text-decoration-thickness: 2px;
         }
       }
 
-      .project:has(.open:active)::before {
+      .row:has(h2 a:active)::before {
         background: var(--bg-active);
       }
 
-      @media (max-width: 26rem) {
-        .project,
-        .project.lead {
-          grid-template-columns: minmax(0, 1fr);
-          gap: 0.875rem;
+      @media (min-width: 36rem) {
+        .row {
+          grid-template-columns: 3rem minmax(0, 1fr) auto;
+          grid-template-areas: "icon text source";
+        }
+
+        .row .source {
+          justify-self: end;
+          justify-content: flex-end;
         }
       }
 
       @media (min-width: 52.5rem) {
-        .page {
-          grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
-          gap: clamp(3rem, 7vw, 6rem);
-          padding-top: max(5rem, env(safe-area-inset-top));
+        header {
+          grid-template-columns: auto minmax(0, 1fr);
+          align-items: last baseline;
+          column-gap: 2.5rem;
         }
 
-        header {
-          position: sticky;
-          top: 5rem;
-          align-self: start;
+        header p {
+          max-width: none;
+          margin-bottom: 0;
+          text-wrap: balance;
+        }
+
+        header .outline {
+          grid-column: 2;
+        }
+
+        .lead {
+          grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+          column-gap: 2rem;
+          padding-bottom: 1.5rem;
+        }
+
+        .row .tile {
+          align-self: center;
+          margin-top: 0;
         }
       }
 
-      @media (max-height: 480px) {
+      @media (min-width: 62.5rem) {
         header {
-          position: static;
+          grid-template-columns: auto minmax(0, 1fr) auto;
+        }
+
+        /* Lifts the button's bottom edge from the h1 box onto its baseline */
+        header .outline {
+          grid-column: 3;
+          align-self: end;
+          justify-self: end;
+          margin-bottom: calc(var(--h1-size) * 0.2);
         }
       }
 
       @media (prefers-reduced-motion: reduce) {
         a,
-        h2,
-        .project::before {
+        .row::before {
           transition: none;
         }
       }
@@ -364,29 +528,54 @@
           I build web apps and desktop tools, mostly with React, TypeScript and
           Python. These four run right in your browser.
         </p>
-        <a class="github" href="https://github.com/Neyu703"
-          >All projects on GitHub</a
-        >
+        <a class="outline" href="https://github.com/Neyu703">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <path
+              d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"
+            />
+          </svg>
+          github.com/Neyu703
+        </a>
       </header>
       <main>
         <ul role="list">
-          <li class="project lead">
-            <span class="tile"
-              ><img
-                src="https://neyu703.github.io/EternalFly/favicon.svg"
-                alt=""
-                width="72"
-                height="72"
-            /></span>
+          <li class="lead">
+            <figure>
+              <img
+                class="shot"
+                src="eternalfly.jpg"
+                alt="EternalFly dashboard: a 3D fruit fly sitting on an open book, next to its glowing brain"
+                width="1600"
+                height="725"
+                fetchpriority="high"
+              />
+              <figcaption>
+                FlyWire connectome data (<a
+                  href="https://creativecommons.org/licenses/by-nc/4.0/"
+                  >CC BY-NC 4.0</a
+                >) · “shy fly” by Maf'j Alvarez (<a
+                  href="https://creativecommons.org/licenses/by/3.0/"
+                  >CC BY 3.0</a
+                >)
+              </figcaption>
+            </figure>
             <div>
-              <h2><span>EternalFly</span></h2>
+              <h2>
+                <span class="tile"
+                  ><img
+                    src="https://neyu703.github.io/EternalFly/favicon.svg"
+                    alt=""
+                    width="40"
+                    height="40" /></span
+                >EternalFly
+              </h2>
               <p>
                 A spiking simulation of the fruit fly connectome (~139k neurons)
                 reading a book, shown live in a 3D dashboard.
               </p>
               <div class="actions">
-                <a class="open" href="https://neyu703.github.io/EternalFly/"
-                  >Open <span class="visually-hidden">EternalFly</span></a
+                <a class="button" href="https://neyu703.github.io/EternalFly/"
+                  >Open EternalFly</a
                 >
                 <a class="source" href="https://github.com/Neyu703/EternalFly"
                   >Source
@@ -397,7 +586,7 @@
               </div>
             </div>
           </li>
-          <li class="project">
+          <li class="row">
             <span class="tile"
               ><img
                 src="https://neyu703.github.io/StrongCSVVisualizer/icons/icon-192.png"
@@ -405,32 +594,28 @@
                 width="48"
                 height="48"
             /></span>
-            <div>
-              <h2><span>StrongCSVVisualizer</span></h2>
+            <div class="text">
+              <h2>
+                <a href="https://neyu703.github.io/StrongCSVVisualizer/"
+                  >StrongCSVVisualizer</a
+                >
+              </h2>
               <p>
                 Charts and records for your Strong workout export, entirely in
                 the browser.
               </p>
               <p class="note">Interface in German</p>
-              <div class="actions">
-                <a
-                  class="open"
-                  href="https://neyu703.github.io/StrongCSVVisualizer/"
-                  >Open
-                  <span class="visually-hidden">StrongCSVVisualizer</span></a
-                >
-                <a
-                  class="source"
-                  href="https://github.com/Neyu703/StrongCSVVisualizer"
-                  >Source
-                  <span class="visually-hidden"
-                    >of StrongCSVVisualizer on GitHub</span
-                  ></a
-                >
-              </div>
             </div>
+            <a
+              class="source"
+              href="https://github.com/Neyu703/StrongCSVVisualizer"
+              >Source
+              <span class="visually-hidden"
+                >of StrongCSVVisualizer on GitHub</span
+              ></a
+            >
           </li>
-          <li class="project">
+          <li class="row">
             <span class="tile"
               ><img
                 src="https://neyu703.github.io/mdb-repair/favicon.svg"
@@ -438,26 +623,21 @@
                 width="48"
                 height="48"
             /></span>
-            <div>
-              <h2><span>mdb-repair</span></h2>
+            <div class="text">
+              <h2>
+                <a href="https://neyu703.github.io/mdb-repair/">mdb-repair</a>
+              </h2>
               <p>
                 Checks broken Access databases in the browser and repairs them
                 on Windows.
               </p>
-              <div class="actions">
-                <a class="open" href="https://neyu703.github.io/mdb-repair/"
-                  >Open <span class="visually-hidden">mdb-repair</span></a
-                >
-                <a class="source" href="https://github.com/Neyu703/mdb-repair"
-                  >Source
-                  <span class="visually-hidden"
-                    >of mdb-repair on GitHub</span
-                  ></a
-                >
-              </div>
             </div>
+            <a class="source" href="https://github.com/Neyu703/mdb-repair"
+              >Source
+              <span class="visually-hidden">of mdb-repair on GitHub</span></a
+            >
           </li>
-          <li class="project">
+          <li class="row">
             <span class="tile"
               ><img
                 src="https://neyu703.github.io/coords-checklist/icons/icon-192.png"
@@ -465,31 +645,30 @@
                 width="48"
                 height="48"
             /></span>
-            <div>
-              <h2><span>coords-checklist</span></h2>
+            <div class="text">
+              <h2>
+                <a href="https://neyu703.github.io/coords-checklist/"
+                  >coords-checklist</a
+                >
+              </h2>
               <p>
                 Offline-capable checklist of Pokémon rally spots with
                 coordinates.
               </p>
               <p class="note">Interface in German</p>
-              <div class="actions">
-                <a
-                  class="open"
-                  href="https://neyu703.github.io/coords-checklist/"
-                  >Open <span class="visually-hidden">coords-checklist</span></a
-                >
-                <a
-                  class="source"
-                  href="https://github.com/Neyu703/coords-checklist"
-                  >Source
-                  <span class="visually-hidden"
-                    >of coords-checklist on GitHub</span
-                  ></a
-                >
-              </div>
             </div>
+            <a class="source" href="https://github.com/Neyu703/coords-checklist"
+              >Source
+              <span class="visually-hidden"
+                >of coords-checklist on GitHub</span
+              ></a
+            >
           </li>
         </ul>
+        <p class="more">
+          More projects, including ContentDownloader and claude-mods, are on
+          <a href="https://github.com/Neyu703">my GitHub profile</a>.
+        </p>
       </main>
     </div>
   </body>
